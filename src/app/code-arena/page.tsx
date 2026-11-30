@@ -73,6 +73,13 @@ export default function CodeArenaPage() {
   const [submittedMsg, setSubmittedMsg] = useState("");
   const [solvedIds, setSolvedIds] = useState<string[]>([]);
   const [copiedCode, setCopiedCode] = useState(false);
+  const [copiedSampleIdx, setCopiedSampleIdx] = useState<number | null>(null);
+
+  function copySampleInput(text: string, idx: number) {
+    navigator.clipboard?.writeText(text).catch(() => {});
+    setCopiedSampleIdx(idx);
+    setTimeout(() => setCopiedSampleIdx(null), 1500);
+  }
 
   function copyEditorCode() {
     navigator.clipboard?.writeText(code).catch(() => {});
@@ -417,8 +424,24 @@ export default function CodeArenaPage() {
                       key={idx}
                       className="rounded-lg bg-ivory border border-ink/20 overflow-hidden"
                     >
-                      <div className="px-3 py-1 bg-[#EAD9BA]/70 border-b border-ink/15 text-[11px] font-bold text-ink">
-                        Sample {idx + 1}
+                      <div className="px-3 py-1 bg-[#EAD9BA]/70 border-b border-ink/15 text-[11px] font-bold text-ink flex items-center justify-between">
+                        <span>Sample {idx + 1}</span>
+                        <button
+                          type="button"
+                          onClick={() => copySampleInput(s.input, idx)}
+                          className="inline-flex items-center gap-1 text-[10px] font-semibold text-terracotta hover:underline"
+                          title="Copy sample input"
+                        >
+                          {copiedSampleIdx === idx ? (
+                            <>
+                              <Check className="w-3 h-3 text-forest" /> Copied
+                            </>
+                          ) : (
+                            <>
+                              <Copy className="w-3 h-3" /> Copy Input
+                            </>
+                          )}
+                        </button>
                       </div>
                       <div className="p-3 text-xs font-mono space-y-1 text-ink">
                         <p>
