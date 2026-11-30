@@ -161,6 +161,28 @@ export default function LearnDocsPage() {
 
   const diagramDomain = activeUnit ? resolveDiagramDomain(activeUnit.title) : "dsa";
 
+  useEffect(() => {
+    if (!activeUnit || !activeTopic) return;
+    function onKeyDown(e: KeyboardEvent) {
+      if (!e.altKey) return;
+      const idx = unitTopics.findIndex((t) => t.id === activeTopic?.id);
+      if (idx < 0) return;
+      if (e.key === "ArrowLeft" && idx > 0) {
+        e.preventDefault();
+        setSelectedConceptSlug(unitTopics[idx - 1].slug);
+        setSelectedPracticeOption(null);
+        setFlippedCardIdx(null);
+      } else if (e.key === "ArrowRight" && idx < unitTopics.length - 1) {
+        e.preventDefault();
+        setSelectedConceptSlug(unitTopics[idx + 1].slug);
+        setSelectedPracticeOption(null);
+        setFlippedCardIdx(null);
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [activeUnit, activeTopic, unitTopics]);
+
   return (
     <JournalShell user={user}>
       <div className="space-y-4">
