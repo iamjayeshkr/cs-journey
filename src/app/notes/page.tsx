@@ -393,8 +393,18 @@ export default function NotesPage() {
                           value={search}
                           onChange={(e) => setSearch(e.target.value)}
                           placeholder="Find a page in index..."
-                          className="w-full pl-8 pr-3 py-1 text-xs rounded bg-[#FAF4E8] border border-ink/20 focus:outline-none focus:border-terracotta"
+                          className="w-full pl-8 pr-7 py-1 text-xs rounded bg-[#FAF4E8] border border-ink/20 focus:outline-none focus:border-terracotta"
                         />
+                        {search && (
+                          <button
+                            type="button"
+                            onClick={() => setSearch("")}
+                            aria-label="Clear search"
+                            className="absolute right-2 top-1/2 -translate-y-1/2 text-[11px] font-bold text-ink-muted hover:text-terracotta"
+                          >
+                            ✕
+                          </button>
+                        )}
                       </div>
                     </div>
 
